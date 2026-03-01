@@ -163,14 +163,17 @@ function generateSession(duration, targetLevel) {
   const maxBlocks = Math.min(10, Math.max(6, Math.floor(duration / blockSize)));
   const session = [];
   const byLevel = (lvl) => exercises.filter((e) => e.level === lvl && isExerciseAvailable(e));
+  let successfulBlocks = 0;
 
   let level = 0;
   while (session.length < maxBlocks) {
+    const previousLength = session.length;
     const pool = byLevel(level).filter((e) => !session.find((s) => s.id === e.id));
     if (pool.length > 0) {
       session.push(pool[0]);
+      successfulBlocks += 1;
     }
-    if (session.length % 2 === 0 && level < targetLevel) level += 1;
+    if (successfulBlocks > 0 && successfulBlocks % 2 === 0 && level < targetLevel) level += 1;
     if (level > 3) break;
     if (pool.length === 0) {
       level = Math.max(0, level - 1);
@@ -188,6 +191,7 @@ function generateSession(duration, targetLevel) {
         });
       }
     }
+    if (session.length === previousLength && pool.length === 0) break;
     if (session.length > maxBlocks + 2) break;
   }
   return session.slice(0, maxBlocks);
