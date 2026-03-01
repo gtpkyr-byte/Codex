@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Prácticas Arduino 9no</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Generador de Prácticas — Sagrado Corazón de Jesús</h1>
+    <p>Arduino IDE 1 · Noveno año · Sesiones de 120 min</p>
+  </header>
+
+  <main>
+    <section class="card" id="setup">
+      <h2>Inicio</h2>
+      <p><strong>Placa confirmada:</strong> Arduino Uno. <strong>Puerto típico:</strong> COM3.</p>
+      <label>
+        Tiempo de sesión (min)
+        <input id="duration" type="number" min="60" max="180" value="120" />
+      </label>
+      <label>
+        Nivel objetivo (0 a 3)
+        <input id="targetLevel" type="number" min="0" max="3" value="2" />
+      </label>
+      <button id="buildSession">Generar sesión</button>
+      <p class="small">Nota: los ejercicios que pidan componentes no confirmados quedan bloqueados.</p>
+    </section>
+
+    <section class="card" id="diagnostic">
+      <h2>Diagnóstico rápido (2 min)</h2>
+      <ol>
+        <li>Abrí Arduino IDE 1.</li>
+        <li>Tools &gt; Board: <code>Arduino Uno</code>.</li>
+        <li>Tools &gt; Port: <code>COM3</code> (o el COM que aparezca).</li>
+        <li>Compilá el sketch vacío: si compila, marcá "OK".</li>
+      </ol>
+      <button id="diagOk">OK diagnóstico</button>
+      <span id="diagStatus">Pendiente</span>
+    </section>
+
+    <section class="card" id="currentBlock">
+      <h2>Bloque actual</h2>
+      <div id="blockContent">Primero generá una sesión.</div>
+      <div class="actions">
+        <button id="prevBlock">Anterior</button>
+        <button id="nextBlock">Siguiente</button>
+      </div>
+    </section>
+
+    <section class="card" id="checkpoint">
+      <h2>Checkpoint</h2>
+      <ul id="checkpointList"></ul>
+      <button id="markCheckpoint">Marcar checkpoint como logrado</button>
+      <p>Progreso: <span id="progress">0%</span></p>
+    </section>
+
+    <section class="card" id="help">
+      <h2>Ayuda rápida</h2>
+      <details>
+        <summary>No sube el código</summary>
+        <ol>
+          <li>Revisá Board y Port.</li>
+          <li>Cerrá y abrí IDE.</li>
+          <li>Cambiá cable USB.</li>
+          <li>Probá otro puerto USB.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>No pasa nada en la placa</summary>
+        <ol>
+          <li>Verificá que el sketch subió sin errores.</li>
+          <li>Volvé a cargar el sketch mínimo de parpadeo.</li>
+          <li>Si sigue igual: Modo rescate.</li>
+        </ol>
+      </details>
+      <button id="rescueMode">Activar modo rescate</button>
+      <pre id="rescueOutput"></pre>
+    </section>
+
+    <section class="card" id="summary">
+      <h2>Resumen</h2>
+      <div id="summaryContent">Sin datos aún.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
